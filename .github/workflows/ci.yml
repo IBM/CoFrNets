@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+# Restrict the default GITHUB_TOKEN to least privilege
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    # The minimum supported version (requires-python in core/pyproject.toml), the versions in between and the one the docs use
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # CPU-only torch keeps the install small; the tests do not need a GPU
+      - name: Install
+        run: |
+          uv venv
+          uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -e "./core[test]"
+      - name: Test
+        run: uv run --no-project pytest core/tests
+
+  univariate-notebook:
+    runs-on: ubuntu-latest
+    # Runs every cell of the univariate example (about a minute) on the oldest and the newest supported version
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          uv venv
+          uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -e ./core -r examples/univariate/requirements.txt nbconvert ipykernel
+      - name: Run the notebook
+        working-directory: examples/univariate
+        run: >
+          uv run --no-project jupyter nbconvert --to notebook --execute univariate_variants.ipynb
+          --output-dir "$RUNNER_TEMP" --output executed.ipynb
+
+  license-headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Every Apache-2.0 Python file needs the SPDX license identifier (see scripts/check_license_headers.py)
+      - name: Check license headers
+        run: python scripts/check_license_headers.py
+
+  detect-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      # Runs the same IBM detect-secrets hook as the local pre-commit config, against the baseline
+      - name: Scan for secrets
+        run: uvx pre-commit run detect-secrets --all-files

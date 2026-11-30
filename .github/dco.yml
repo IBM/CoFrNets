@@ -1,0 +1,5 @@
+# Enables the DCO bot (https://github.com/probot/dco), which checks that every commit in a pull
+# request has a Signed-off-by line matching the commit author. See CONTRIBUTING.md.
+require:
+  # Also require sign-off from members of the organization (the bot's default)
+  members: true

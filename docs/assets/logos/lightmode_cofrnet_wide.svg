@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 70" width="312" height="70" role="img" aria-labelledby="t">
+  <title id="t">CoFrNets logo</title>
+  <g transform="translate(2,1)">
+    <rect x="8" y="7.0" width="52" height="4" rx="2" fill="#001d6c"/>
+    <circle cx="8" cy="9.0" r="6" fill="#002d9c"/>
+    <rect x="19" y="24.5" width="41" height="4" rx="2" fill="#001d6c"/>
+    <circle cx="19" cy="26.5" r="6" fill="#0043ce"/>
+    <rect x="30" y="42.0" width="30" height="4" rx="2" fill="#001d6c"/>
+    <circle cx="30" cy="44.0" r="6" fill="#0f62fe"/>
+    <circle cx="41" cy="61.5" r="6" fill="#4589ff"/>
+  </g>
+  <text x="84" y="53" font-family="'IBM Plex Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="46" font-weight="600" letter-spacing="-0.5" fill="#001141">Co<tspan fill="#0f62fe">Fr</tspan>Nets</text>
+</svg>

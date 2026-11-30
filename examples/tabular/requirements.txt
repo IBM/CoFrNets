@@ -1,0 +1,4 @@
+# The cofrnet package itself is installed from this repository: uv pip install -e ../../core
+numpy
+pandas  # datasets.py reads the UCI CSVs
+scikit-learn  # train.py splits and standardizes the data, and computes ROC AUC

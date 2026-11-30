@@ -1,0 +1,10 @@
+# The cofrnet package itself is installed from this repository: uv pip install -e ../../core
+numpy
+requests  # data/shakespeare_char/prepare.py downloads the dataset
+tiktoken  # GPT-2 encoding, for data/openwebtext/prepare.py and sampling GPT-2 models
+# datasets: data/openwebtext/prepare.py downloads OpenWebText from HuggingFace. Only load_dataset("openwebtext")
+# is used. CVE-2026-57845 (insecure pickle loading in the deprecated "pandas" builder, datasets <= 5.1.0, no
+# fixed release yet) needs load_dataset("pandas", data_files=...) on an untrusted pickle, which this repo never
+# calls. Do not use that builder with files you do not trust. Pin a patched version once one is released.
+datasets
+tqdm      # progress bars in data/openwebtext/prepare.py
