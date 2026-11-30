@@ -27,7 +27,7 @@ jobs:
       # CPU-only torch keeps the install small; the tests do not need a GPU
       - name: Install
         run: |
-          uv venv
+          uv venv --clear
           uv pip install torch --index-url https://download.pytorch.org/whl/cpu
           uv pip install -e "./core[test]"
       - name: Test
@@ -47,7 +47,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install
         run: |
-          uv venv
+          uv venv --clear
           uv pip install torch --index-url https://download.pytorch.org/whl/cpu
           uv pip install -e ./core -r examples/univariate/requirements.txt nbconvert ipykernel
       - name: Run the notebook
