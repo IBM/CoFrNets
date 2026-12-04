@@ -969,6 +969,15 @@ def _model_seed_boxes(w, results, best, observe):
     return model_box, seed_box
 
 
+def titled(container, titles):
+    """Sets the headers of a Tab or Accordion. `set_title` works in every ipywidgets version;
+    the `titles` argument exists only in version 8, and Colab may have an older one, where the
+    headers would be blank."""
+    for i, title in enumerate(titles):
+        container.set_title(i, title)
+    return container
+
+
 def build_architecture_view(out):
     """The Architecture tab: pick a model and a seed to see its continued fractions printed with
     the model's numbers (see `ladder_terms`): the whole model, one collapsible section per ladder,
@@ -1018,9 +1027,9 @@ def build_architecture_view(out):
                       + ('' if l['clip'] is None else
                          f", clamped to [{format_number(l['clip'][0])}, {format_number(l['clip'][1])}]")
                       for lad, l in enumerate(terms['ladders'])]
-            accordion = w.Accordion(sections, titles=titles, selected_index=None)
+            accordion = titled(w.Accordion(sections, selected_index=None), titles)
             text = w.Textarea(model_text(terms, data), layout=w.Layout(width='100%', height='320px'))
-            text_section = w.Accordion([text], titles=['Plain text (to copy)'], selected_index=None)
+            text_section = titled(w.Accordion([text], selected_index=None), ['Plain text (to copy)'])
             formula = box(model_latex(terms, data), '\n'.join(model_head_text(terms, data)[:2]))
             display(w.VBox([formula, notes, accordion, text_section]))
 
@@ -1184,8 +1193,7 @@ def build_views(out, y_range='everything'):
 
     tabs = w.Tab(children=[build_architecture_view(out), build_ladder_view(out, y_range),
                            build_inspector(out)])
-    tabs.titles = ('Architecture', 'CoFrNet ladders', 'Parameters')
-    return tabs
+    return titled(tabs, ('Architecture', 'CoFrNet ladders', 'Parameters'))
 
 
 def build_ui():
@@ -1279,7 +1287,7 @@ def build_ui():
         w.HBox([w.Label('Models:', layout=w.Layout(width='60px'))] + list(models.values())),
         w.HBox([w.VBox([c['width'], c['depth'], c['lr'], c['clip']]),
                 w.VBox([c['steps'], c['seeds']])]),
-        w.Accordion([w.VBox([c['noise'], c['n_train']])], titles=('Data options',)),
+        titled(w.Accordion([w.VBox([c['noise'], c['n_train']])]), ('Data options',)),
         counts, w.HBox([button, c['y_range']]), output])
     box.settings = settings
     return box, c, button, output
