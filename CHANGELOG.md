@@ -12,6 +12,7 @@ All notable changes to this project are documented in this file. The format foll
   functions (`examples/univariate`) and CoFrGeNets on nanoGPT (`examples/nanogpt`).
 - Community files: `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `MAINTAINERS.md`, `SECURITY.md` and
   this changelog, and an SPDX license identifier on every Apache-2.0 Python file.
+- A Google Colab badge and setup cell for the univariate notebook.
 - Continuous integration: the tests on Python 3.10, 3.11 and 3.12, the univariate notebook executed on
   3.10 and 3.12, the license-header check and a detect-secrets scan.
 

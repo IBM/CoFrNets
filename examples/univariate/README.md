@@ -4,12 +4,18 @@ An interactive notebook that fits CoFrNets to three one-dimensional functions an
 ways of keeping the division in a continued fraction well behaved (`cap`, `logexp`, `spd`; see the
 table in the notebook). It runs on a CPU; the default comparison takes under a minute.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IBM/CoFrNets/blob/main/examples/univariate/univariate_variants.ipynb)
+
 | File | Contents |
 |---|---|
 | [`univariate_variants.ipynb`](univariate_variants.ipynb) | the notebook, with widgets and things to try |
 | [`helpers.py`](helpers.py) | data, models, training, plots and widgets, all plain PyTorch |
 
 ## Usage
+
+**In Google Colab:** press the badge above and run the cells. The first cell installs `cofrnet` from this repository and downloads `helpers.py`; it does nothing outside Colab.
+
+**Locally:**
 
 ```sh
 # from the repository root

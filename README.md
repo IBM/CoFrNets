@@ -3,6 +3,8 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-yellow.svg)](https://www.apache.org/licenses/LICENSE-2.0)  [![](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/) [![Issues](https://img.shields.io/badge/Issues-Report%20a%20Problem-blue)](https://github.com/ibm/cofrnets/issues)  [![Discussions](https://img.shields.io/badge/Discussions-Ask%20and%20Discuss-blue)](https://github.com/IBM/CoFrNets/discussions)
 
+**Try it in your browser:** an interactive notebook on univariate functions. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IBM/CoFrNets/blob/main/examples/univariate/univariate_variants.ipynb)
+
 ## Overview
 CoFrNets (Continued Fraction Networks) are neural network layers built from continued fractions. In this repository we implement CoFrNets in PyTorch, as a drop-in replacement for a feed-forward layer, with at most one division per (CoFrNet) ladder (see [How it works](#how-it-works)), rather than one division per level of the ladder. The provided versions also work for generative modeling by replacing critical components such as FFNs (or even attention) with CoFrNets in leading generative architectures such as Transformers or MoEs. The resulting models are parameter-efficient and competitive.
 
@@ -79,7 +81,7 @@ Some gradient tests are skipped by design (the Gershgorin reparametrizations do 
 
 With the package installed as above, we suggest going through the examples in this order:
 
-1. **Univariate functions** ([`examples/univariate`](examples/univariate/)) is an interactive notebook for visualizing how CoFrNets behave. It fits three one-dimensional functions with three CoFrNet variants, with widgets for the options, in under a minute on a CPU:
+1. **Univariate functions** ([`examples/univariate`](examples/univariate/)) is an interactive notebook for visualizing how CoFrNets behave. It fits three one-dimensional functions with three CoFrNet variants, with widgets for the options, in under a minute on a CPU. You can run it in your browser in Google Colab, without installing anything: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IBM/CoFrNets/blob/main/examples/univariate/univariate_variants.ipynb). To run it locally:
 
    ```sh
    uv pip install -r examples/univariate/requirements.txt
