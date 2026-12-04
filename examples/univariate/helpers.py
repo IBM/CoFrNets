@@ -14,6 +14,7 @@ kernel. In a script, use the functions that return a figure (`plot_results`, `pl
 import html
 import io
 import math
+import sys
 import textwrap
 import time
 from decimal import ROUND_HALF_UP, Decimal
@@ -103,6 +104,11 @@ def in_notebook():
     """Whether the code runs in a Jupyter kernel, where HTML can be displayed."""
     shell = get_ipython() if get_ipython else None
     return shell is not None and hasattr(shell, 'kernel')
+
+
+def in_colab():
+    """Whether the code runs in Google Colab."""
+    return 'google.colab' in sys.modules
 
 
 def html_table(headers, rows, caption=None, swatches=None):
@@ -888,8 +894,8 @@ def division_note(terms):
             f"replaced by 1/(sign(K_0) epsilon), with sign(0) = +1.")
 
 
-def model_text(terms, data):
-    """The whole model as plain text: the formula of y_hat, the conventions, and every ladder."""
+def model_head_text(terms, data):
+    """The formula of y_hat, the conventions and the division note, as lines of plain text."""
     head = [
         f"y_hat(x) = {_affine(terms['direct_weight'], terms['direct_bias'], tex=False)}"
         f" + sum over w of o_w * CF_w(x)    (standardized units)",
@@ -902,7 +908,13 @@ def model_text(terms, data):
         head.append(f"a_k is reparameterized ('gershgorin_{terms['kind']}', margin "
                     f"{format_number(terms['margin'])}): the w and b printed are the raw affine "
                     f"u_k = w x + b before it.")
-    return '\n'.join(head) + '\n\n' + '\n\n'.join(ladder_text(terms, w) for w in range(terms['width']))
+    return head
+
+
+def model_text(terms, data):
+    """The whole model as plain text: the formula of y_hat, the conventions, and every ladder."""
+    return ('\n'.join(model_head_text(terms, data)) + '\n\n'
+            + '\n\n'.join(ladder_text(terms, w) for w in range(terms['width'])))
 
 
 def ladder_latex(terms, w):
@@ -993,8 +1005,15 @@ def build_architecture_view(out):
                    f" The partial denominators are reparameterized (R<sub>k</sub> is the Gershgorin "
                    f"radius, margin {format_number(terms['margin'])}), so w and b below are the raw "
                    f"affine u = w x + b before it."))
-            box = lambda text: w.HTMLMath(text, layout=w.Layout(overflow='auto', width='100%'))
-            sections = [box(ladder_latex(terms, lad)) for lad in range(terms['width'])]
+            if in_colab():
+                # Colab does not run MathJax on widgets, so show the plain text instead.
+                box = lambda tex, plain: w.HTML(
+                    f'<pre style="margin:0;white-space:pre-wrap">{html.escape(plain)}</pre>',
+                    layout=w.Layout(overflow='auto', width='100%'))
+            else:
+                box = lambda tex, plain: w.HTMLMath(tex, layout=w.Layout(overflow='auto', width='100%'))
+            sections = [box(ladder_latex(terms, lad), ladder_text(terms, lad))
+                        for lad in range(terms['width'])]
             titles = [f"ladder {lad}: o = {format_number(l['output_weight'])}"
                       + ('' if l['clip'] is None else
                          f", clamped to [{format_number(l['clip'][0])}, {format_number(l['clip'][1])}]")
@@ -1002,7 +1021,8 @@ def build_architecture_view(out):
             accordion = w.Accordion(sections, titles=titles, selected_index=None)
             text = w.Textarea(model_text(terms, data), layout=w.Layout(width='100%', height='320px'))
             text_section = w.Accordion([text], titles=['Plain text (to copy)'], selected_index=None)
-            display(w.VBox([box(model_latex(terms, data)), notes, accordion, text_section]))
+            formula = box(model_latex(terms, data), '\n'.join(model_head_text(terms, data)[:2]))
+            display(w.VBox([formula, notes, accordion, text_section]))
 
     model_box, seed_box = _model_seed_boxes(w, results, best, refresh)
     refresh()
